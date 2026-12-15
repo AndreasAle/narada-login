@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6e7c4">
+  <title>NARADA — Masuk</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Left: mascot stage -->
+    <section class="scene" id="scene" aria-label="NARADA">
+      <div class="scene__pattern"></div>
+
+      <svg class="scene__gunungan" viewBox="0 0 300 380" aria-hidden="true">
+        <defs>
+          <linearGradient id="gunungan-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffaf0" stop-opacity="0" />
+            <stop offset="1" stop-color="#f1d89f" stop-opacity=".7" />
+          </linearGradient>
+        </defs>
+        <path d="M150 6C190 70 262 150 282 250c10 50-12 90-42 100H60C30 340 8 300 18 250 38 150 110 70 150 6Z"
+              fill="url(#gunungan-fill)" stroke="#d9b264" stroke-width="1.5" stroke-opacity=".7" />
+        <path d="M150 52c28 50 78 115 90 193 6 45-10 71-30 77H90c-20-6-36-32-30-77 12-78 62-143 90-193Z"
+              fill="none" stroke="#d9b264" stroke-opacity=".5" />
+        <g fill="none" stroke="#d9b264" stroke-opacity=".45">
+          <path d="M150 92v208" />
+          <path d="M150 140c-30 10-45 30-50 60M150 140c30 10 45 30 50 60" />
+          <path d="M150 190c-35 10-55 35-60 65M150 190c35 10 55 35 60 65" />
+          <circle cx="150" cy="116" r="10" />
+        </g>
+      </svg>
+
+      <div class="stage">
+        <div class="stage__podium"></div>
+
+        <div class="mascot">
+          <div class="bubble" id="bubble" aria-live="polite">
+            <span class="bubble__name">Narada</span>
+            <span class="bubble__text" id="bubble-text"></span>
+            <span class="bubble__dots"><i></i><i></i><i></i></span>
+          </div>
+
+          <div class="mascot__drop">
+            <div class="mascot__body" id="mascot-body">
+              <img class="mascot__flat" id="mascot-flat" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene__brand brand">NARAD<span>A</span></div>
+      <div class="scene__caption">
+        <h2 data-i18n="caption.title"></h2>
+        <p data-i18n="caption.text"></p>
+      </div>
+    </section>
+
+    <!-- Right: auth panel -->
+    <main class="panel">
+      <header class="panel__bar">
+        <div class="panel__brand brand">NARAD<span>A</span></div>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="id">ID</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ko">한국어</button>
+        </div>
+      </header>
+
+      <div class="panel__body">
+        <div class="panel__inner">
+          <div class="alert" id="alert" role="alert" hidden></div>
+
+          <!-- Log in / Sign up -->
+          <section class="view" data-view="auth">
+            <h1 id="auth-title"></h1>
+            <p class="lead" id="auth-lead"></p>
+
+            <form id="auth-form" novalidate>
+              <div class="field" data-only="register">
+                <label for="name" data-i18n="field.name"></label>
+                <input id="name" autocomplete="name" data-i18n-placeholder="field.namePlaceholder">
+                <p class="field__error"></p>
+              </div>
+
+              <div class="field">
+                <label for="email" data-i18n="field.email"></label>
+                <input id="email" type="email" autocomplete="email" data-i18n-placeholder="field.emailPlaceholder">
+                <p class="field__error"></p>
+              </div>
+
+              <div class="field">
+                <label for="password" data-i18n="field.password"></label>
+                <div class="field__control">
+                  <input id="password" type="password" data-i18n-placeholder="field.passwordPlaceholder">
+                  <button type="button" class="field__reveal" data-reveal="password" aria-label="Show password">
+                    <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                  </button>
+                </div>
+                <p class="field__error"></p>
+                <p class="field__hint" data-capslock="password" data-i18n="field.capsLock" hidden></p>
+                <div data-only="register">
+                  <div class="strength" data-strength="password"><i></i><i></i><i></i><i></i></div>
+                  <p class="strength__label" data-strength-label="password"></p>
+                </div>
+              </div>
+
+              <div class="form-row" data-only="login">
+                <label class="checkbox"><input type="checkbox" id="remember"> <span data-i18n="auth.remember"></span></label>
+                <a href="#" data-goto="forgot" data-i18n="auth.forgot"></a>
+              </div>
+
+              <div class="field" data-only="register">
+                <label class="checkbox checkbox--terms">
+                  <input type="checkbox" id="terms">
+                  <span data-i18n-html="auth.terms"></span>
+                </label>
+                <p class="field__error"></p>
+              </div>
+
+              <button class="btn" type="submit" id="auth-submit"></button>
+            </form>
+
+            <div class="divider" id="auth-divider"></div>
+
+            <div class="sso">
+              <button type="button" data-sso="Google" aria-label="Google">
+                <svg viewBox="0 0 48 48">
+                  <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+                  <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                  <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+                  <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+                </svg>
+              </button>
+              <button type="button" data-sso="Microsoft" aria-label="Microsoft">
+                <svg viewBox="0 0 24 24">
+                  <path fill="#f25022" d="M2 2h9.5v9.5H2z" />
+                  <path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z" />
+                  <path fill="#00a4ef" d="M2 12.5h9.5V22H2z" />
+                  <path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z" />
+                </svg>
+              </button>
+              <button type="button" data-sso="GitHub" aria-label="GitHub">
+                <svg viewBox="0 0 24 24">
+                  <path fill="#2a1a10" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="switch" id="auth-switch"></p>
+          </section>
+
+          <!-- Forgot password -->
+          <section class="view" data-view="forgot" hidden>
+            <button type="button" class="back" data-goto="auth">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+              <span data-i18n="nav.backToLogin"></span>
+            </button>
+            <div class="badge">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+            </div>
+            <h1 data-i18n="forgot.title"></h1>
+            <p class="lead" data-i18n="forgot.lead"></p>
+
+            <form id="forgot-form" novalidate>
+              <div class="field">
+                <label for="forgot-email" data-i18n="field.email"></label>
+                <input id="forgot-email" type="email" autocomplete="email" data-i18n-placeholder="field.emailPlaceholder">
+                <p class="field__error"></p>
+              </div>
+              <button class="btn" type="submit" data-i18n="forgot.submit"></button>
+            </form>
+          </section>
+
+          <!-- Reset link sent -->
+          <section class="view" data-view="sent" hidden>
+            <button type="button" class="back" data-goto="forgot">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+              <span data-i18n="nav.back"></span>
+            </button>
+            <div class="badge">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+            </div>
+            <h1 data-i18n="sent.title"></h1>
+            <p class="lead" id="sent-lead"></p>
+            <button type="button" class="btn" data-goto="reset" data-i18n="sent.open"></button>
+            <p class="resend">
+              <span data-i18n="sent.noEmail"></span>
+              <button type="button" class="link-btn" data-resend="sent"></button>
+            </p>
+          </section>
+
+          <!-- New password -->
+          <section class="view" data-view="reset" hidden>
+            <div class="badge">
+              <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M17 6l3 3M15 8l2 2" /></svg>
+            </div>
+            <h1 data-i18n="reset.title"></h1>
+            <p class="lead" data-i18n="reset.lead"></p>
+
+            <form id="reset-form" novalidate>
+              <div class="field">
+                <label for="new-password" data-i18n="reset.newPassword"></label>
+                <div class="field__control">
+                  <input id="new-password" type="password" autocomplete="new-password" data-i18n-placeholder="field.passwordPlaceholder">
+                  <button type="button" class="field__reveal" data-reveal="new-password" aria-label="Show password">
+                    <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                  </button>
+                </div>
+                <p class="field__error"></p>
+                <div class="strength" data-strength="new-password"><i></i><i></i><i></i><i></i></div>
+                <p class="strength__label" data-strength-label="new-password"></p>
+              </div>
+
+              <div class="field">
+                <label for="confirm-password" data-i18n="reset.confirm"></label>
+                <input id="confirm-password" type="password" autocomplete="new-password" data-i18n-placeholder="reset.confirmPlaceholder">
+                <p class="field__error"></p>
+              </div>
+
+              <button class="btn" type="submit" data-i18n="reset.submit"></button>
+            </form>
+          </section>
+
+          <!-- Email verification -->
+          <section class="view" data-view="verify" hidden>
+            <button type="button" class="back" data-goto="auth">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+              <span data-i18n="verify.changeEmail"></span>
+            </button>
+            <div class="badge">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+            </div>
+            <h1 data-i18n="verify.title"></h1>
+            <p class="lead" id="verify-lead"></p>
+
+            <form id="verify-form" novalidate>
+              <div class="code" id="code">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 1">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              </div>
+              <p class="field__error" id="code-error"></p>
+              <button class="btn" type="submit" data-i18n="verify.submit"></button>
+            </form>
+
+            <p class="resend">
+              <span data-i18n="verify.noCode"></span>
+              <button type="button" class="link-btn" data-resend="verify"></button>
+            </p>
+          </section>
+
+          <!-- Onboarding -->
+          <section class="view" data-view="onboarding" hidden>
+            <div class="progress" id="progress"></div>
+            <p class="step-count" id="step-count"></p>
+            <h1 id="question"></h1>
+            <div class="options" id="options"></div>
+            <div class="step-nav">
+              <button type="button" class="btn btn--secondary" id="step-back" data-i18n="nav.back"></button>
+              <button type="button" class="btn" id="step-next"></button>
+            </div>
+          </section>
+
+          <!-- Done -->
+          <section class="view" data-view="done" hidden>
+            <div class="done-icon">
+              <svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>
+            </div>
+            <h1 id="done-title"></h1>
+            <p class="lead" id="done-lead"></p>
+            <div class="redirect" id="redirect"><i></i></div>
+            <button type="button" class="btn btn--dark" id="restart" data-i18n="done.restart"></button>
+          </section>
+        </div>
+      </div>
+
+      <p class="panel__note" data-i18n="note"></p>
+    </main>
+  </div>
+
+  <script src="assets/mascot-data.js"></script>
+  <script src="vendor/three.min.js"></script>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/mascot-3d.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

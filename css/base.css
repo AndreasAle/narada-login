@@ -1,0 +1,128 @@
+/* Design tokens — colors are sampled from the mascot artwork. */
+:root {
+  --cream: #fffaf0;
+  --sand: #f6e7c4;
+  --sand-dark: #ecd19a;
+  --gold: #e0a93f;
+  --gold-hover: #d29a2f;
+  --gold-dark: #a7731d;
+  --red: #b8321f;
+  --red-dark: #7e1f14;
+  --green: #4f9a56;
+
+  --ink: #2a1a10;
+  --ink-soft: #5b4a3c;
+  --muted: #8c7b69;
+  --line: #e8dcc4;
+
+  --radius: 12px;
+  --control-height: 52px;
+  --font: "Lexend", "Noto Sans KR", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lang-ko {
+  font-family: "Noto Sans KR", "Lexend", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--red);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Layout */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(440px, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.brand span {
+  color: var(--red);
+}
+
+.lang {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f3e8d1;
+}
+
+.lang button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(80, 40, 10, 0.15);
+}
+
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

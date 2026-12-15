@@ -1,0 +1,356 @@
+/* Left panel: the mascot standing on a podium in front of a gunungan. */
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background:
+    radial-gradient(55% 50% at 50% 55%, #fffaf0 0%, rgba(255, 250, 240, 0) 70%),
+    linear-gradient(180deg, #fbf4e4 0%, #f5e6c6 100%);
+}
+
+.scene.is-dragging {
+  cursor: grabbing;
+}
+
+/* Kawung motif, faded out toward the center */
+.scene__pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 9px 15px at 50% 0, #efdcb2 96%, transparent),
+    radial-gradient(ellipse 9px 15px at 50% 100%, #efdcb2 96%, transparent),
+    radial-gradient(ellipse 15px 9px at 0 50%, #efdcb2 96%, transparent),
+    radial-gradient(ellipse 15px 9px at 100% 50%, #efdcb2 96%, transparent);
+  background-size: 56px 56px;
+  -webkit-mask: radial-gradient(70% 70% at 50% 50%, transparent 35%, #000 100%);
+  mask: radial-gradient(70% 70% at 50% 50%, transparent 35%, #000 100%);
+}
+
+.scene__gunungan {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  height: 66%;
+  aspect-ratio: 300 / 380;
+  pointer-events: none;
+  stroke-width: 1;
+  opacity: 0;
+  transform: translateX(-50%);
+  animation: fade-in 1s 0.1s ease forwards;
+}
+
+.scene__brand {
+  position: absolute;
+  top: 40px;
+  left: 48px;
+  z-index: 2;
+}
+
+.scene__caption {
+  position: absolute;
+  top: 84px;
+  left: 48px;
+  right: 48px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  animation: fade-up 0.6s 1.2s ease forwards;
+}
+
+.scene__caption h2 {
+  max-width: 360px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.scene__caption p {
+  max-width: 360px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 300;
+}
+
+/* Podium */
+
+.stage {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  width: 44%;
+  max-width: 400px;
+  transform: translateX(-50%);
+}
+
+.stage__podium {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #fffaf0 0%, #f6e6bf 55%, #e8c681 100%);
+  box-shadow:
+    0 2px 0 #dcae55,
+    0 9px 0 #c89436,
+    0 12px 0 #a9301e,
+    0 30px 40px -14px rgba(110, 60, 10, 0.4);
+}
+
+.stage__podium::before {
+  content: "";
+  position: absolute;
+  inset: 14% 10%;
+  border: 1.5px solid rgba(201, 148, 54, 0.45);
+  border-radius: 50%;
+}
+
+.stage__podium::after {
+  content: "";
+  position: absolute;
+  inset: 28% 22% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(90, 45, 10, 0.35), transparent);
+}
+
+/* Mascot */
+
+.mascot {
+  position: absolute;
+  left: 50%;
+  bottom: 48%;
+  height: min(52vh, 470px);
+  aspect-ratio: 704 / 900;
+  transform: translateX(-50%);
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.mascot__drop {
+  width: 100%;
+  height: 100%;
+  animation: drop-in 1s 0.25s cubic-bezier(0.3, 0.8, 0.35, 1) both;
+}
+
+.mascot__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.mascot__body.is-hopping {
+  animation: hop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* Shown only when WebGL is unavailable */
+.mascot__flat {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 18px rgba(90, 45, 10, 0.3));
+}
+
+.mascot__canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 24px 22px rgba(90, 45, 10, 0.28));
+}
+
+/* Speech bubble */
+
+.bubble {
+  position: absolute;
+  top: -10%;
+  left: 96%;
+  z-index: 3;
+  min-width: 150px;
+  max-width: 230px;
+  padding: 12px 16px 13px;
+  border: 1px solid #ecdcb8;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff, #fffaf0);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 18px 36px -18px rgba(110, 60, 10, 0.45),
+    0 4px 10px -6px rgba(110, 60, 10, 0.2);
+  opacity: 0;
+  transform: translateY(8px) scale(0.6);
+  transform-origin: 0 100%;
+  animation: bubble-in 0.45s 1.25s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  bottom: 16px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1px solid #ecdcb8;
+  border-left: 1px solid #ecdcb8;
+  border-bottom-left-radius: 3px;
+  background: #fffbf3;
+  transform: rotate(45deg);
+}
+
+.bubble__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--gold-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bubble__name::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(79, 154, 86, 0.15);
+}
+
+.bubble__text {
+  display: block;
+  min-height: 1.4em;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.bubble__text::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--gold);
+  opacity: 0;
+}
+
+.bubble.is-typing .bubble__text::after {
+  opacity: 1;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+.bubble__dots {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 1.4em;
+}
+
+.bubble.is-thinking .bubble__text {
+  display: none;
+}
+
+.bubble.is-thinking .bubble__dots {
+  display: flex;
+}
+
+.bubble__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: dot 1s infinite;
+}
+
+.bubble__dots i:nth-child(2) { animation-delay: 0.15s; }
+.bubble__dots i:nth-child(3) { animation-delay: 0.3s; }
+
+/* Animations */
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes drop-in {
+  0%   { opacity: 0; transform: translateY(-70%); }
+  55%  { opacity: 1; transform: translateY(0); }
+  72%  { transform: scale(1.05, 0.94); }
+  86%  { transform: translateY(-3%); }
+  100% { transform: none; }
+}
+
+@keyframes hop {
+  35%  { transform: scale(1.04, 0.94); }
+  65%  { transform: translateY(-8%); }
+  100% { transform: none; }
+}
+
+@keyframes bubble-in {
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes dot {
+  0%, 60%, 100% { opacity: 0.4; transform: translateY(0); }
+  30%           { opacity: 1;   transform: translateY(-4px); }
+}
+
+/* Mobile: the scene becomes a header above the form */
+
+@media (max-width: 960px) {
+  .scene {
+    height: 360px;
+  }
+
+  .scene__brand,
+  .scene__caption {
+    display: none;
+  }
+
+  .scene__gunungan {
+    top: 4%;
+    height: 74%;
+  }
+
+  .stage {
+    bottom: 13%;
+    width: 58%;
+  }
+
+  .mascot {
+    height: 230px;
+  }
+
+  .bubble {
+    top: -4%;
+    left: 78%;
+    min-width: 0;
+    max-width: 150px;
+    padding: 9px 12px 10px;
+  }
+
+  .bubble__name { font-size: 9.5px; }
+  .bubble__text { font-size: 12.5px; }
+}
+
+@media (max-width: 360px) {
+  .bubble {
+    display: none;
+  }
+}
