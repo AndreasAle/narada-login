@@ -2,4 +2,4 @@
 
 mockup login & register narada.
 
-buka `index.html` aja.
+clone bae, tinggal buka index html
